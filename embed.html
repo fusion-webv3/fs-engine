@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Cache-Control" content="no-store" />
-    <title>Loading…</title>
+    <title>FUSION</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script type="module" crossorigin src="./assets/embed-DWTUxeTd.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/resolver-DpgNXS8J.js">
@@ -14,14 +14,17 @@
   <body>
     <div id="embed-root">
       <div id="embed-stage">
-        <svg id="embed-mark" width="52" height="52" viewBox="0 0 400 400" aria-hidden="true">
-          <g stroke="var(--accent)" stroke-width="7" stroke-linecap="round" fill="none">
-            <path d="M200 40 L200 360 M60 120 L340 280 M340 120 L60 280" opacity="0.9" />
-            <path d="M200 40 L176 70 M200 40 L224 70 M200 360 L176 330 M200 360 L224 330" />
-          </g>
+        <svg id="embed-mark" width="64" height="64" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="fusion-mark" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#6d4aff"/>
+              <stop offset="1" stop-color="#b28cff"/>
+            </linearGradient>
+          </defs>
+          <path d="M122 92h184v52H180v49h104v48H180v75h-58V92z" fill="url(#fusion-mark)"/>
         </svg>
         <div id="embed-spinner"></div>
-        <div id="embed-step">starting…</div>
+        <div id="embed-step">FUSION is starting…</div>
       </div>
       <div id="embed-bar"></div>
       <iframe
@@ -29,9 +32,9 @@
         allow="autoplay; fullscreen; clipboard-read; clipboard-write; encrypted-media; picture-in-picture"
       ></iframe>
       <div id="embed-error" hidden>
-        <h2 id="embed-error-title">Couldn’t load that page</h2>
+        <h2 id="embed-error-title">FUSION couldn’t load that page</h2>
         <p id="embed-error-msg"></p>
-        <button id="embed-retry" type="button">Try again</button>
+        <button id="embed-retry" type="button">Retry</button>
       </div>
     </div>
   </body>
