@@ -1,78 +1,109 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Arctic Proxy</title>
+
   <style>
-    * { box-sizing: border-box; }
-    html, body { width:100%; height:100%; margin:0; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      display:flex;
-      flex-direction:column;
-      background:#0b0d12;
-      color:#eef1f7;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      overflow:hidden;
+      width: 100%;
+      height: 100%;
+      margin: 0;
     }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #0b0d12;
+      color: #eef1f7;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
     #toolbar {
-      height:54px;
-      min-height:54px;
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 10px;
-      background:#11141b;
-      border-bottom:1px solid #252a35;
+      height: 54px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #11141b;
+      border-bottom: 1px solid #252a35;
     }
+
     #url {
-      flex:1;
-      min-width:0;
-      height:38px;
-      padding:0 13px;
-      border:1px solid #303644;
-      border-radius:9px;
-      outline:none;
-      background:#181c25;
-      color:#fff;
-      font-size:14px;
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 13px;
+      border: 1px solid #303644;
+      border-radius: 9px;
+      outline: none;
+      background: #181c25;
+      color: #fff;
+      font-size: 14px;
     }
-    #url:focus { border-color:#667085; }
+
+    #url:focus {
+      border-color: #667085;
+    }
+
     button {
-      height:38px;
-      padding:0 14px;
-      border:1px solid #303644;
-      border-radius:9px;
-      background:#202531;
-      color:#fff;
-      cursor:pointer;
-      font-size:14px;
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid #303644;
+      border-radius: 9px;
+      background: #202531;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
     }
-    button:hover { background:#292f3d; }
+
+    button:hover {
+      background: #292f3d;
+    }
+
     #status {
-      position:absolute;
-      left:50%;
-      top:82px;
-      transform:translateX(-50%);
-      z-index:5;
-      padding:8px 12px;
-      border-radius:8px;
-      background:rgba(17,20,27,.92);
-      border:1px solid #303644;
-      font-size:13px;
-      pointer-events:none;
+      position: absolute;
+      left: 50%;
+      top: 82px;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(17, 20, 27, 0.92);
+      border: 1px solid #303644;
+      font-size: 13px;
+      pointer-events: none;
     }
+
     #proxy {
-      flex:1;
-      width:100%;
-      border:0;
-      background:#fff;
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #fff;
     }
   </style>
 </head>
+
 <body>
+
   <div id="toolbar">
-    <input id="url" type="url" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+    <input
+      id="url"
+      type="url"
+      placeholder="https://example.com"
+      autocomplete="off"
+      spellcheck="false"
+    >
+
     <button id="go">Go</button>
     <button id="back">Back</button>
     <button id="forward">Forward</button>
@@ -80,9 +111,12 @@
   </div>
 
   <div id="status">Ready</div>
-  <iframe id="proxy"
+
+  <iframe
+    id="proxy"
     allow="autoplay; fullscreen; clipboard-read; clipboard-write; encrypted-media; picture-in-picture"
-    referrerpolicy="no-referrer"></iframe>
+    referrerpolicy="no-referrer">
+  </iframe>
 
   <script>
     const frame = document.getElementById("proxy");
@@ -91,11 +125,20 @@
 
     function normalize(value) {
       value = value.trim();
+
       if (!value) return "";
-      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
+
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+        value = "https://" + value;
+      }
+
       try {
         const u = new URL(value);
-        if (!["http:", "https:"].includes(u.protocol)) return "";
+
+        if (!["http:", "https:"].includes(u.protocol)) {
+          return "";
+        }
+
         return u.href;
       } catch {
         return "";
@@ -109,6 +152,7 @@
 
     function load(value) {
       const target = normalize(value);
+
       if (!target) {
         setStatus("Enter a valid http:// or https:// URL.");
         return;
@@ -117,7 +161,14 @@
       input.value = target;
       setStatus("Starting Arctic proxy…");
 
-      const src = new URL("./embed.html", location.href);
+      /*
+       * Load embed.svg instead of embed.html.
+       *
+       * The SVG receives the target URL through the query string,
+       * just like the previous embed.html implementation.
+       */
+      const src = new URL("./embed.svg", location.href);
+
       src.searchParams.set("url", target);
       src.searchParams.set("backend", "scramjet2");
       src.searchParams.set("z", Date.now());
@@ -125,47 +176,80 @@
       frame.src = src.href;
     }
 
-    document.getElementById("go").addEventListener("click", () => load(input.value));
+    document.getElementById("go").addEventListener("click", () => {
+      load(input.value);
+    });
 
     input.addEventListener("keydown", e => {
-      if (e.key === "Enter") load(input.value);
+      if (e.key === "Enter") {
+        load(input.value);
+      }
     });
 
     document.getElementById("back").addEventListener("click", () => {
-      try { frame.contentWindow.history.back(); } catch {}
+      try {
+        frame.contentWindow.history.back();
+      } catch {}
     });
 
     document.getElementById("forward").addEventListener("click", () => {
-      try { frame.contentWindow.history.forward(); } catch {}
+      try {
+        frame.contentWindow.history.forward();
+      } catch {}
     });
 
     document.getElementById("reload").addEventListener("click", () => {
-      try { frame.contentWindow.location.reload(); } catch {}
+      try {
+        frame.contentWindow.location.reload();
+      } catch {}
     });
 
     window.addEventListener("message", e => {
-      if (!e.data || e.data.type !== "arctic-embed") return;
+      if (!e.data || e.data.type !== "arctic-embed") {
+        return;
+      }
 
       if (e.data.status === "progress") {
         const count = Number(e.data.count) || 0;
-        setStatus(count ? `Loading… ${count} assets` : "Loading…");
+
+        setStatus(
+          count
+            ? `Loading… ${count} assets`
+            : "Loading…"
+        );
+
       } else if (e.data.status === "navigate") {
-        const target = typeof e.data.detail === "string" ? e.data.detail : "";
-        if (target) input.value = target;
+        const target =
+          typeof e.data.detail === "string"
+            ? e.data.detail
+            : "";
+
+        if (target) {
+          input.value = target;
+        }
+
       } else if (e.data.status === "ready") {
         setStatus("", true);
+
       } else if (e.data.status === "error") {
-        setStatus(e.data.detail || "Proxy failed to load.");
+        setStatus(
+          e.data.detail || "Proxy failed to load."
+        );
+
       } else if (e.data.status === "wisp-failed") {
         setStatus("WISP connection failed. Retrying…");
       }
     });
 
-    const initial = new URLSearchParams(location.search).get("url");
+    const initial =
+      new URLSearchParams(location.search).get("url");
+
     if (initial) {
       input.value = initial;
       load(initial);
     }
   </script>
+
 </body>
 </html>
+
